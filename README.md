@@ -50,11 +50,11 @@ it and select *Build*. The steps below use the command line.
 1. Run `buildhive-app app build` in this repository. It builds the image
    from `Dockerfile`, builds `timeservice` in it, checks the manifest
    with the rules of UWM and writes
-   `out/clockwire-update-<version>.tar.gz`. The first run pulls the SDK
+   `out/clockwire-update-<version>.bin`. The first run pulls the SDK
    image (about 2.5 GB).
 2. On your device, switch on *Settings > Security > Unsigned apps*. This
    needs an administrator.
-3. Upload the package under *Settings > Maintenance > System update*.
+3. Upload the `.bin` file under *Settings > Maintenance > System update*.
    UWM keeps running during the install.
 4. Open the app page, check the config and start the app.
 
