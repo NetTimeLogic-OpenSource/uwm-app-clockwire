@@ -41,7 +41,7 @@ that firmware. It needs glibc 2.34 or newer on the device.
 
 You get `buildhive-app` from NetTimeLogic. It runs on Windows, Linux and
 macOS (Apple Silicon) and needs Docker. The build runs in a container.
-The device needs UWM 0.20.0 or newer.
+The device needs UWM 0.21.0 or newer.
 
 The download has two programs. `buildhive-app` is the command line tool.
 `buildhive-app-gui` does the same in a window: open this repository in
@@ -327,8 +327,6 @@ app. The answer of the app appears in its log.
 
 `timeservice` does not read its standard input, so the manifest does not
 set `console`.
-
-The *About* fields and `console` need UWM 0.21.0 or newer.
 
 ## Talking to UWM (optional)
 
