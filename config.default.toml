@@ -1,0 +1,4 @@
+local_address = "0-0,0.0.0.0"
+local_metrics_address = "127.0.0.1:9464"
+ntp_reference_clocks = ["0-0,time.facebook.com:123"]
+sync_clock = "/dev/ptp0"

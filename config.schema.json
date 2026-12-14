@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Clockwire time service",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "local_address": {
+      "title": "Local address",
+      "x-group": "Network",
+      "type": "string",
+      "description": "Local SCION/IP address, e.g. \"0-0,0.0.0.0\" (IP-only) or \"1-ff00:0:110,10.0.0.1\"."
+    },
+    "dscp": {
+      "title": "DSCP",
+      "x-group": "Network",
+      "type": "integer",
+      "description": "Differentiated services codepoint, 0 to 63.",
+      "minimum": 0,
+      "maximum": 63
+    },
+    "local_metrics_address": {
+      "title": "Metrics address",
+      "x-group": "Network",
+      "type": "string",
+      "description": "Address for Prometheus metrics. UWM graphs the sync metrics from \"127.0.0.1:9464\". Another address or empty removes the graphs."
+    },
+    "ntp_reference_clocks": {
+      "title": "NTP servers",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "NTP reference servers, e.g. \"0-0,time.facebook.com:123\".",
+      "items": {
+        "type": "string"
+      }
+    },
+    "phc_reference_clocks": {
+      "title": "PTP hardware clocks",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "PTP hardware clock reference devices, e.g. \"/dev/ptp0\". Each must be listed in the manifest devices.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scion_peer_clocks": {
+      "title": "SCION peers",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "SCION peer time servers.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mbg_reference_clocks": {
+      "title": "Meinberg devices",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "Meinberg reference clock devices.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "shm_reference_clocks": {
+      "title": "Shared-memory clocks",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "NTP shared-memory reference clocks.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "auth_modes": {
+      "title": "Authentication modes",
+      "x-group": "Reference clocks",
+      "type": "array",
+      "description": "Authentication modes for reference clocks, e.g. \"nts\" or \"spao\".",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sync_clock": {
+      "title": "Clock to adjust",
+      "x-group": "Clock control",
+      "type": "string",
+      "description": "Clock adjusted by the servo: empty for the system clock, or a PHC device like \"/dev/ptp0\"."
+    },
+    "sync_interval": {
+      "title": "Sync interval (s)",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Sync interval in seconds."
+    },
+    "sync_timeout": {
+      "title": "Sync timeout (s)",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Sync round timeout in seconds."
+    },
+    "clock_drift": {
+      "title": "Assumed drift",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Assumed local clock drift in seconds per second."
+    },
+    "pi_controller_kp": {
+      "title": "PI gain KP",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "PI controller proportional gain."
+    },
+    "pi_controller_ki": {
+      "title": "PI gain KI",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "PI controller integral gain."
+    },
+    "filter_size": {
+      "title": "Filter size",
+      "x-group": "Clock control",
+      "type": "integer",
+      "description": "Offset filter window size."
+    },
+    "filter_pick": {
+      "title": "Filter pick",
+      "x-group": "Clock control",
+      "type": "integer",
+      "description": "Offset filter pick index."
+    },
+    "reference_clock_impact": {
+      "title": "Reference clock impact",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Weight of reference clocks in the combined offset."
+    },
+    "peer_clock_impact": {
+      "title": "Peer clock impact",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Weight of peer clocks in the combined offset."
+    },
+    "peer_clock_cutoff": {
+      "title": "Peer clock cutoff (s)",
+      "x-group": "Clock control",
+      "type": "number",
+      "description": "Cutoff for peer clock offsets in seconds."
+    },
+    "phc_sync": {
+      "title": "PHC sync",
+      "x-group": "Hardware sync",
+      "type": "string",
+      "description": "Sync a PHC to the local clock: \"dev[,offset_s,poll_exp]\", e.g. \"/dev/ptp0,0,2\"."
+    },
+    "ntl_ctsoff": {
+      "title": "NTL CTS offset monitor",
+      "x-group": "Hardware sync",
+      "type": "string",
+      "description": "NTL cross-timestamper offset monitor: \"cts_dev,idx0,idx1[,ref_delta_s]\", e.g. \"/dev/ntl_cts0,0,1\"."
+    },
+    "ntske_cert_file": {
+      "title": "TLS certificate",
+      "x-group": "NTS server",
+      "type": "string",
+      "description": "TLS certificate for NTS-KE (relative to the app directory)."
+    },
+    "ntske_key_file": {
+      "title": "TLS key",
+      "x-group": "NTS server",
+      "type": "string",
+      "description": "TLS key for NTS-KE (relative to the app directory)."
+    },
+    "ntske_server_name": {
+      "title": "Server name",
+      "x-group": "NTS server",
+      "type": "string",
+      "description": "Server name for NTS-KE."
+    },
+    "ntske_insecure_skip_verify": {
+      "title": "Skip TLS verification",
+      "x-group": "NTS server",
+      "type": "boolean",
+      "description": "Skip NTS-KE certificate verification (testing only)."
+    },
+    "scion_daemon_address": {
+      "title": "Daemon address",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "SCION daemon address. Leave empty for IP-only operation."
+    },
+    "scion_endhost_api_address": {
+      "title": "Endhost API address",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "SCION endhost API base URL."
+    },
+    "scion_topo_file": {
+      "title": "Topology file",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "SCION topology file (relative to the app directory)."
+    },
+    "scion_certs_dir": {
+      "title": "Certificates directory",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "SCION certificates directory (relative to the app directory)."
+    },
+    "scion_persist_trcs": {
+      "title": "Persist TRCs",
+      "x-group": "SCION",
+      "type": "boolean",
+      "description": "Persist SCION TRCs to the certificates directory."
+    },
+    "scion_dispatcher_mode": {
+      "title": "Dispatcher mode",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "SCION dispatcher mode."
+    },
+    "scion_public_address": {
+      "title": "Public address",
+      "x-group": "SCION",
+      "type": "string",
+      "description": "Public SCION host address behind NAT."
+    },
+    "remote_address": {
+      "title": "Remote address",
+      "x-group": "Client mode",
+      "type": "string",
+      "description": "Remote address (client/benchmark mode only)."
+    }
+  }
+}

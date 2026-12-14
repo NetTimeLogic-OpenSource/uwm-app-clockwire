@@ -1,0 +1,3 @@
+[submodule "scion-time"]
+	path = scion-time
+	url = https://github.com/marcfrei/scion-time.git

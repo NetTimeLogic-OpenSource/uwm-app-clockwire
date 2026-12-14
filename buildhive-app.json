@@ -1,0 +1,11 @@
+{
+    "sdk": "2026.2.2",
+    "dockerfile": "Dockerfile",
+    "manifest": "manifest.json",
+    "build": "mkdir -p out && cd scion-time && CGO_ENABLED=1 GOOS=linux GOARCH=arm64 go build -buildvcs=false -trimpath -ldflags '-s -w' -o ../out/timeservice",
+    "files": {
+        "timeservice": "out/timeservice",
+        "config.default.toml": "config.default.toml",
+        "config.schema.json": "config.schema.json"
+    }
+}
